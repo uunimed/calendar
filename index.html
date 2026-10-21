@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ShogiKalender</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
     <!-- Particles.js -->
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
@@ -26,7 +26,7 @@
             --input-bg: #f8fafc;
             --input-focus-bg: #ffffff;
             --danger: #ef4444;
-            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.08);
             --radius: 12px;
 
             --prio-1: #dc2626;
@@ -43,11 +43,11 @@
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #f1f5f9;
+            background: transparent;
         }
         ::-webkit-scrollbar-thumb {
             background: #cbd5e1;
-            border-radius: 3px;
+            border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
@@ -60,79 +60,94 @@
             display: flex;
             flex-direction: column;
             /* ზედა კიდიდან 0.2 სმ დაშორება */
-            padding: 0.2cm 16px 16px 16px;
+            padding: 0.2cm 16px 12px 16px;
             overflow-x: hidden;
+        }
+
+        /* შესვლის გვერდზე სქროლის სრული გათიშვა */
+        body.login-locked {
+            overflow: hidden !important;
+            height: 100vh !important;
+            max-height: 100vh !important;
+            padding: 0 !important;
         }
 
         /* ==================== LOGIN SCREEN ==================== */
         #loginScreen {
             display: none;
             position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #f0fdfa 100%);
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 15% 20%, #eef2ff 0%, transparent 45%),
+                        radial-gradient(circle at 85% 80%, #e0f2fe 0%, transparent 45%),
+                        radial-gradient(circle at 50% 50%, #f0fdfa 0%, #f8fafc 100%);
             z-index: 5000;
             justify-content: center;
             align-items: center;
             padding: 20px;
             overflow: hidden;
+             overscroll-behavior: none;
         }
         #loginScreen.active { display: flex; }
 
         #particles-js {
             position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             z-index: 1;
+            pointer-events: auto;
         }
 
         @keyframes floatBg {
-            0% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-25px) rotate(3deg); }
-            100% { transform: translateY(0px) rotate(0deg); }
+            0% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(15px, -20px) scale(1.05); }
+            100% { transform: translate(0px, 0px) scale(1); }
         }
         .floating-shape-1 {
             position: absolute;
-            top: -120px; left: -120px;
-            width: 480px; height: 480px;
-            background: rgba(79, 70, 229, 0.08);
+            top: -140px; left: -140px;
+            width: 520px; height: 520px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(99, 102, 241, 0) 70%);
             border-radius: 50%;
-            filter: blur(60px);
+            filter: blur(45px);
             pointer-events: none;
             z-index: 0;
-            animation: floatBg 10s ease-in-out infinite;
+            animation: floatBg 12s ease-in-out infinite;
         }
         .floating-shape-2 {
             position: absolute;
-            bottom: -120px; right: -120px;
-            width: 480px; height: 480px;
-            background: rgba(13, 148, 136, 0.08);
+            bottom: -140px; right: -140px;
+            width: 520px; height: 520px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, rgba(20, 184, 166, 0) 70%);
             border-radius: 50%;
-            filter: blur(60px);
+            filter: blur(45px);
             pointer-events: none;
             z-index: 0;
-            animation: floatBg 14s ease-in-out infinite reverse;
+            animation: floatBg 15s ease-in-out infinite reverse;
         }
 
-        /* განიერი და დაბალი შესვლის ბარათი */
         .login-card {
             position: relative;
             z-index: 10;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             padding: 22px 36px;
-            border-radius: 22px;
+            border-radius: 24px;
             width: 100%;
             max-width: 580px;
-            box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.12);
+            box-shadow: 0 20px 50px -15px rgba(30, 41, 59, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
             display: flex;
             flex-direction: column;
             justify-content: center;
             gap: 16px;
-            border: 1px solid rgba(203, 213, 225, 0.7);
+            border: 1px solid rgba(203, 213, 225, 0.65);
             animation: loginCardAppear 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         @keyframes loginCardAppear {
-            0% { transform: translateY(20px); opacity: 0; }
+            0% { transform: translateY(18px); opacity: 0; }
             100% { transform: translateY(0); opacity: 1; }
         }
 
@@ -143,7 +158,6 @@
             gap: 14px;
         }
 
-        /* უკანა ფონის გარეშე ანიმაციური SVG */
         .login-logo-svg-wrap {
             display: flex;
             align-items: center;
@@ -153,8 +167,8 @@
         }
 
         .anim-cal-svg {
-            width: 52px;
-            height: 52px;
+            width: 50px;
+            height: 50px;
             overflow: visible;
         }
 
@@ -163,7 +177,7 @@
             transform-box: fill-box;
             transform-origin: center;
             animation: fillCalendarNum 4.5s infinite ease-in-out;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-weight: 700;
             font-size: 9px;
             fill: var(--primary);
@@ -184,11 +198,18 @@
             90%, 100% { opacity: 0; transform: scale(0.6); }
         }
 
+        /* გლუვი შრიფტი და რბილი გრადიენტული ფერები ShogiKalender-ისთვის */
         .login-title-area h2 {
-            font-size: 24px;
-            font-weight: 700;
-            color: #0f172a;
-            letter-spacing: -0.3px;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            background: linear-gradient(135deg, #3730a3 0%, #4f46e5 45%, #0284c7 85%, #0d9488 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            filter: drop-shadow(0 2px 10px rgba(79, 70, 229, 0.12));
         }
 
         .login-form {
@@ -204,9 +225,9 @@
         }
         .login-input {
             width: 100%;
-            padding: 12px 16px;
-            background: #f8fafc;
-            border: 2px solid var(--border-color);
+            padding: 11px 16px;
+            background: rgba(248, 250, 252, 0.9);
+            border: 1.5px solid var(--border-color);
             border-radius: 12px;
             font-size: 16px;
             font-weight: 600;
@@ -215,11 +236,13 @@
             color: var(--text-main);
             outline: none;
             transition: all 0.2s ease;
+            height: 44px;
         }
         .login-input::placeholder {
             letter-spacing: normal;
             font-weight: 400;
             font-size: 14px;
+            color: #94a3b8;
         }
         .login-input:focus {
             border-color: var(--primary);
@@ -227,34 +250,36 @@
             box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
         }
         .login-btn {
-            padding: 12px 28px;
-            background: linear-gradient(135deg, #4f46e5, #4338ca);
+            padding: 0 28px;
+            background: linear-gradient(135deg, #4f46e5, #0284c7);
             color: white;
             border: none;
             border-radius: 12px;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 8px 18px -4px rgba(79, 70, 229, 0.4);
+            box-shadow: 0 8px 18px -4px rgba(79, 70, 229, 0.35);
             transition: all 0.2s ease;
             white-space: nowrap;
-            height: 46px;
+            height: 44px;
         }
         .login-btn:hover {
             transform: translateY(-1px);
-            box-shadow: 0 12px 22px -4px rgba(79, 70, 229, 0.5);
+            box-shadow: 0 12px 22px -4px rgba(79, 70, 229, 0.45);
         }
 
-        /* ==================== HEADER & BANNERS (0.2cm GAPS) ==================== */
+        /* ==================== HEADER & BANNERS (0.2cm GAPS & COMPACT HEIGHT) ==================== */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-top: 0;
-            margin-bottom: 0.2cm; /* 0.2 სმ დაშორება ქვედა ბანერთან */
+            margin-bottom: 0.2cm;
             background: var(--card-bg);
-            padding: 12px 20px;
-            border-radius: var(--radius);
+            /* შემცირებული სიმაღლე */
+            padding: 6px 16px;
+            min-height: 44px;
+            border-radius: 10px;
             box-shadow: var(--shadow);
             border: 1px solid #e2e8f0;
         }
@@ -262,29 +287,37 @@
         .logo-area {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             cursor: pointer;
             text-decoration: none;
         }
 
-        .logo-area svg { width: 28px; height: 28px; fill: var(--brand-color); }
-        h1 { font-size: 21px; font-weight: 700; color: var(--brand-color); }
+        .logo-area svg { width: 22px; height: 22px; fill: var(--brand-color); }
+        h1 {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #4f46e5, #0284c7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-        .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
         .mode-switcher {
             background: rgba(226, 232, 240, 0.7);
-            padding: 4px;
-            border-radius: 10px;
+            padding: 3px;
+            border-radius: 8px;
             display: flex;
-            gap: 4px;
+            gap: 3px;
             border: 1px solid rgba(203, 213, 225, 0.6);
         }
         .mode-btn {
-            padding: 6px 14px;
-            font-size: 12px;
+            padding: 4px 12px;
+            font-size: 11.5px;
             font-weight: 600;
-            border-radius: 7px;
+            border-radius: 6px;
             border: none;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -303,26 +336,26 @@
         .daily-alert-banner {
             background: linear-gradient(135deg, #4f46e5, #0284c7);
             color: white;
-            padding: 10px 18px;
-            border-radius: var(--radius);
+            padding: 8px 16px;
+            border-radius: 10px;
             margin-top: 0;
-            margin-bottom: 0.2cm; /* 0.2 სმ დაშორება კალენდართან */
+            margin-bottom: 0.2cm;
             font-weight: 500;
-            font-size: 14px;
+            font-size: 13px;
             box-shadow: var(--shadow);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .btn {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
+            gap: 6px;
+            padding: 6px 13px;
             border-radius: 8px;
             font-weight: 500;
-            font-size: 13px;
+            font-size: 12.5px;
             cursor: pointer;
             border: none;
             transition: all 0.2s ease;
@@ -333,7 +366,7 @@
         .btn-outline:hover { background-color: var(--bg-color); border-color: var(--primary); }
         .btn-danger { background-color: #fee2e2; color: var(--danger); }
         .btn-danger:hover { background-color: var(--danger); color: white; }
-        .btn-sm { padding: 6px 10px; font-size: 12px; }
+        .btn-sm { padding: 5px 10px; font-size: 11.5px; }
 
         /* ==================== CALENDAR CONTAINER & VIEWS ==================== */
         .calendar-container {
@@ -341,7 +374,7 @@
             border-radius: var(--radius);
             box-shadow: var(--shadow);
             border: 1px solid #e2e8f0;
-            padding: 16px;
+            padding: 12px 14px;
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -352,19 +385,19 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
+            margin-bottom: 10px;
         }
-        .month-display { font-size: 20px; font-weight: 700; color: #0f172a; }
+        .month-display { font-size: 17px; font-weight: 700; color: #0f172a; }
 
         .nav-buttons {
             display: flex;
-            gap: 8px;
+            gap: 6px;
             align-items: center;
         }
 
         #calendarViewport {
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
             overflow: hidden;
             background: #ffffff;
             display: flex;
@@ -374,14 +407,14 @@
         /* დღევანდელი დღის ციმციმის ანიმაცია სტაფილოსფერი (Orange) აქცენტით */
         @keyframes pulse-today-border {
             0%, 100% { 
-                border-color: rgba(249, 115, 22, 0.4); 
-                background-color: rgba(249, 115, 22, 0.05); 
-                box-shadow: 0 0 10px rgba(249, 115, 22, 0.2); 
+                border-color: rgba(249, 115, 22, 0.45); 
+                background-color: rgba(249, 115, 22, 0.04); 
+                box-shadow: 0 0 8px rgba(249, 115, 22, 0.18); 
             }
             50% { 
                 border-color: rgba(249, 115, 22, 1); 
-                background-color: rgba(249, 115, 22, 0.18); 
-                box-shadow: 0 0 20px rgba(249, 115, 22, 0.55); 
+                background-color: rgba(249, 115, 22, 0.15); 
+                box-shadow: 0 0 16px rgba(249, 115, 22, 0.5); 
             }
         }
         .today-highlight {
@@ -398,7 +431,7 @@
             border-radius: inherit;
         }
 
-        /* Weekly View Styles */
+        /* ==================== WEEKLY VIEW (COMPACT ROWS & SCALING EVENTS) ==================== */
         .weekly-scroll-wrapper {
             overflow-x: auto;
             flex: 1;
@@ -406,7 +439,7 @@
             flex-direction: column;
         }
         .weekly-board {
-            min-width: 1600px;
+            min-width: 1550px;
             display: flex;
             flex-direction: column;
             position: relative;
@@ -416,7 +449,7 @@
             top: 0;
             bottom: 0;
             width: 38px;
-            background-color: rgba(249, 115, 22, 0.6);
+            background-color: rgba(249, 115, 22, 0.55);
             pointer-events: none;
             z-index: 25;
             transform: translateX(-50%);
@@ -425,18 +458,18 @@
         }
         .weekly-header-row {
             display: grid;
-            grid-template-columns: 160px repeat(24, minmax(60px, 1fr));
-            border-bottom: 1px solid #e2e8f0;
+            grid-template-columns: 150px repeat(24, minmax(56px, 1fr));
+            border-bottom: 1px solid #cbd5e1;
             background: #f8fafc;
             position: sticky;
             top: 0;
             z-index: 20;
         }
         .weekly-hour-cell {
-            padding: 8px 4px;
+            padding: 6px 2px;
             text-align: center;
             border-right: 1px solid #e2e8f0;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 600;
             color: #64748b;
         }
@@ -447,38 +480,46 @@
             left: 0;
             z-index: 30;
             background-color: #ffffff !important;
-            border-right: 1px solid #e2e8f0;
+            border-right: 1px solid #cbd5e1;
         }
         .weekly-header-row .sticky-day-column {
             background-color: #f8fafc !important;
-            padding: 10px;
-            font-size: 12px;
+            padding: 6px 10px;
+            font-size: 11.5px;
             font-weight: 700;
             color: #64748b;
             display: flex;
             align-items: center;
             justify-content: center;
         }
+        /* შემცირებული კვირის დღის უჯრის სიმაღლე (ფიქსირებული 54px) */
         .weekly-day-row {
             display: grid;
-            grid-template-columns: 160px repeat(24, minmax(60px, 1fr));
+            grid-template-columns: 150px repeat(24, minmax(56px, 1fr));
             grid-template-rows: 1fr;
-            border-bottom: 1px solid #f1f5f9;
-            min-height: 76px;
+            border-bottom: 1px solid #e2e8f0;
+            height: 54px;
+            min-height: 54px;
+            max-height: 54px;
             align-items: center;
             position: relative;
-            cursor: pointer;
             transition: background-color 0.15s;
         }
-        .weekly-day-row:hover {
+        .weekly-day-row:last-child {
+            border-bottom: none;
+        }
+        .weekly-day-row.has-events {
+            cursor: pointer;
+        }
+        .weekly-day-row.has-events:hover {
             background-color: #f8fafc;
         }
         .weekly-day-row.past-date {
             background-color: #f8fafc;
-            opacity: 0.78;
+            opacity: 0.8;
         }
         .weekly-day-label {
-            padding: 12px;
+            padding: 6px 10px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -487,14 +528,15 @@
             grid-column: 1;
         }
         .weekly-day-name {
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 700;
             color: #059669;
+            line-height: 1.15;
         }
         .weekly-day-date {
-            font-size: 11px;
+            font-size: 10px;
             color: #64748b;
-            margin-top: 2px;
+            margin-top: 1px;
         }
         .weekly-bg-cell {
             border-right: 1px solid #f1f5f9;
@@ -513,173 +555,204 @@
         .weekly-event-block {
             position: absolute;
             color: #ffffff;
-            padding: 6px 8px;
-            border-radius: 10px;
-            box-shadow: 0 3px 6px -1px rgba(0, 0, 0, 0.15);
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
             cursor: pointer;
-            transition: transform 0.15s ease, filter 0.15s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            transition: filter 0.15s ease;
             z-index: 20;
             overflow: hidden;
             pointer-events: auto;
+            border: 1px solid rgba(255, 255, 255, 0.22);
         }
         .weekly-event-block:hover {
-            transform: scale(1.01);
-            filter: brightness(1.05);
+            filter: brightness(1.08);
             z-index: 28;
         }
         .weekly-day-row.past-date .weekly-event-block {
             filter: saturate(0.55) brightness(0.88);
         }
 
-        /* Monthly View Styles */
+        /* ==================== MONTHLY VIEW (CLEAR CELL SEPARATION & +... TERMIN) ==================== */
         .monthly-title-bar {
-            padding: 14px;
+            padding: 10px;
             background: #f8fafc;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid #cbd5e1;
             text-align: center;
             font-weight: 700;
-            font-size: 15px;
+            font-size: 14px;
             color: #1e293b;
         }
         .monthly-weekdays {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
-            border-bottom: 1px solid #e2e8f0;
-            background: #f8fafc;
+            gap: 6px;
+            padding: 8px 8px 4px 8px;
+            background: #e2e8f0;
             text-align: center;
-            font-weight: 600;
-            font-size: 12px;
-            color: #64748b;
-            padding: 8px 0;
+            font-weight: 700;
+            font-size: 11.5px;
+            color: #475569;
         }
         .monthly-grid {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
-            grid-auto-rows: minmax(110px, 1fr);
+            grid-auto-rows: 98px;
+            gap: 6px;
+            padding: 6px 8px 8px 8px;
+            background: #e2e8f0;
         }
         .monthly-cell {
-            padding: 10px;
-            min-height: 110px;
-            border-right: 1px solid #f1f5f9;
-            border-bottom: 1px solid #f1f5f9;
+            padding: 6px 7px;
+            height: 98px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
-            cursor: pointer;
+            gap: 3px;
             position: relative;
-            transition: background-color 0.2s;
+            transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
             background: #ffffff;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         }
-        .monthly-cell:nth-child(7n) { border-right: none; }
-        .monthly-cell:hover { background: #f8fafc; }
+        .monthly-cell.has-events {
+            cursor: pointer;
+        }
+        .monthly-cell.has-events:hover {
+            border-color: var(--primary);
+            box-shadow: 0 3px 8px rgba(79, 70, 229, 0.12);
+        }
         .monthly-cell.empty-cell {
-            background: rgba(248, 250, 252, 0.5);
+            background: rgba(248, 250, 252, 0.55);
+            border: 1px dashed #cbd5e1;
+            box-shadow: none;
             cursor: default;
         }
         .monthly-cell.past-date {
             background-color: #f8fafc;
-            opacity: 0.78;
+            opacity: 0.8;
         }
         .monthly-cell.past-date .event-chip {
             filter: saturate(0.55) brightness(0.88);
         }
-        .monthly-date-label {
-            font-size: 12px;
-            font-weight: 700;
-            color: #334155;
-            margin-bottom: 2px;
+        .monthly-cell-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             position: relative;
             z-index: 20;
+        }
+        .monthly-date-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #334155;
+        }
+        .monthly-more-badge {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: var(--primary);
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            padding: 1px 6px;
+            border-radius: 10px;
+            white-space: nowrap;
         }
         .monthly-events-list {
             display: flex;
             flex-direction: column;
-            gap: 4px;
-            overflow-y: auto;
-            max-height: 95px;
+            gap: 3px;
+            flex: 1;
+            overflow: hidden;
             position: relative;
             z-index: 20;
         }
         .event-chip {
-            padding: 5px 8px;
-            border-radius: 6px;
+            padding: 3px 6px;
+            border-radius: 5px;
             color: white;
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 1px;
             overflow: hidden;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+            flex-shrink: 0;
+        }
+        .event-chip-row-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            overflow: hidden;
         }
         .event-chip-top {
             font-weight: 700;
-            font-size: 11px;
+            font-size: 9.5px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            line-height: 1.2;
+            line-height: 1.15;
         }
         .event-chip-type {
-            font-weight: 500;
-            font-size: 10px;
-            opacity: 0.92;
+            font-weight: 600;
+            font-size: 8px;
+            opacity: 0.95;
+            background: rgba(0, 0, 0, 0.18);
+            padding: 0.5px 4px;
+            border-radius: 3px;
             white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            flex-shrink: 0;
             line-height: 1.1;
         }
         .event-chip-time {
             font-weight: 400;
-            font-size: 9px;
-            opacity: 0.85;
+            font-size: 8px;
+            opacity: 0.9;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
             line-height: 1.1;
         }
 
-        /* Yearly View Styles */
+        /* ==================== YEARLY VIEW ==================== */
         .yearly-wrapper {
-            padding: 20px;
+            padding: 16px;
             overflow-y: auto;
             flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 16px;
         }
         .yearly-main-title {
             text-align: center;
             font-weight: 700;
-            font-size: 20px;
+            font-size: 18px;
             color: #1e293b;
         }
         .yearly-months-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
+            gap: 16px;
         }
         .yearly-month-card {
             background: #f8fafc;
-            padding: 16px;
-            border-radius: 16px;
-            border: 1px solid #e2e8f0;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid #cbd5e1;
             display: flex;
             flex-direction: column;
         }
         .yearly-month-title {
             font-weight: 700;
             color: #059669;
-            font-size: 14px;
-            margin-bottom: 8px;
-            padding-bottom: 6px;
+            font-size: 13px;
+            margin-bottom: 6px;
+            padding-bottom: 5px;
             border-bottom: 1px solid #e2e8f0;
         }
         .yearly-weekdays-row {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
-            font-size: 10px;
+            font-size: 9.5px;
             color: #94a3b8;
             font-weight: 600;
             text-align: center;
@@ -688,62 +761,72 @@
         .yearly-days-grid {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
-            gap: 4px;
-            font-size: 11px;
+            gap: 3px;
+            font-size: 10.5px;
             text-align: center;
         }
         .yearly-day-cell {
-            padding: 5px 0;
-            border-radius: 6px;
+            padding: 4px 0;
+            border-radius: 5px;
             color: #475569;
             background: #ffffff;
-            border: 1px solid #f1f5f9;
-            cursor: pointer;
+            border: 1px solid #e2e8f0;
+            cursor: default;
             position: relative;
             transition: transform 0.15s ease, background-color 0.15s ease;
-        }
-        .yearly-day-cell:hover {
-            transform: scale(1.1);
-            z-index: 25;
-            border-color: var(--primary);
         }
         .yearly-day-cell.has-event {
             color: #ffffff;
             font-weight: 700;
             border: none;
+            cursor: pointer;
             box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+        }
+        .yearly-day-cell.has-event:hover {
+            transform: scale(1.12);
+            z-index: 25;
         }
         .yearly-day-cell.past-date.has-event {
             filter: saturate(0.55) brightness(0.88);
         }
 
-        /* ==================== MODALS & POPUPS ==================== */
+        /* ==================== MODALS (SCROLL INSIDE THE BOX) ==================== */
         .modal {
             display: none;
             position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
+            inset: 0;
             background: rgba(15, 23, 42, 0.5);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             justify-content: center;
             align-items: center;
             z-index: 1000;
-            padding: 2cm;
+            padding: 1.2cm;
         }
         .modal.active { display: flex; }
 
         .modal-content {
             position: relative;
             background: linear-gradient(to bottom, #ffffff, #fcfdff);
-            padding: 36px;
+            padding: 28px 28px 24px 28px;
             border-radius: 20px;
             width: 100%;
-            max-height: 100%; 
-            overflow-y: auto;
+            max-width: 720px;
+            max-height: calc(100vh - 2.4cm);
+            /* გარე სქროლი გათიშულია, სქროლი გადატანილია შიდა კონტეინერში */
+            overflow: hidden;
             box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.25), 0 0 0 1px rgba(226, 232, 240, 0.8);
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 18px;
+        }
+
+        /* შიდა სქროლვადი ბოქსი მოდალურ ფანჯარაში */
+        .modal-scroll-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 4px 10px 6px 2px;
+            margin-right: -4px;
         }
 
         .modal-header {
@@ -751,38 +834,38 @@
             justify-content: space-between;
             align-items: center;
             border-bottom: 2px solid #f1f5f9;
-            padding-bottom: 16px;
+            padding-bottom: 14px;
             padding-right: 40px;
+            flex-shrink: 0;
         }
 
         .close-btn {
             position: absolute;
-            top: 24px;
-            right: 24px;
+            top: 22px;
+            right: 22px;
             background: #f1f5f9; border: none; cursor: pointer; color: var(--text-muted);
-            width: 36px; height: 36px; border-radius: 50%;
+            width: 34px; height: 34px; border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
             transition: all 0.2s ease;
             z-index: 10;
         }
         .close-btn:hover { background: #fee2e2; color: var(--danger); transform: scale(1.05); }
-        .close-btn svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.5; }
+        .close-btn svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 2.5; }
 
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
         .form-group.full { grid-column: span 2; }
-        .form-group label { font-size: 13px; font-weight: 600; color: #475569; letter-spacing: 0.3px; }
+        .form-group label { font-size: 12.5px; font-weight: 600; color: #475569; letter-spacing: 0.2px; }
 
         .form-control {
-            padding: 12px 16px; 
+            padding: 10px 14px; 
             background-color: var(--input-bg);
-            border: 2px solid var(--border-color);
+            border: 1.5px solid var(--border-color);
             border-radius: 10px; 
-            font-size: 14px; 
+            font-size: 13.5px; 
             color: var(--text-main);
             outline: none; 
             transition: all 0.25s ease;
-            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
         }
         .form-control:hover {
             border-color: #94a3b8;
@@ -791,7 +874,7 @@
         .form-control:focus { 
             border-color: var(--primary); 
             background-color: var(--input-focus-bg);
-            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12), inset 0 1px 2px rgba(0, 0, 0, 0.02);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
         }
 
         .form-control.error {
@@ -806,17 +889,16 @@
         }
         .date-picker-wrapper input[type="date"] {
             width: 100%;
-            padding: 12px 16px 12px 42px;
+            padding: 10px 14px 10px 38px;
             background-color: var(--input-bg);
-            border: 2px solid var(--border-color);
+            border: 1.5px solid var(--border-color);
             border-radius: 10px;
-            font-size: 14px;
+            font-size: 13.5px;
             color: var(--text-main);
             outline: none;
             cursor: pointer;
             font-weight: 500;
             transition: all 0.25s ease;
-            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
         }
         .date-picker-wrapper input[type="date"]:hover {
             border-color: #94a3b8;
@@ -825,25 +907,25 @@
         .date-picker-wrapper input[type="date"]:focus {
             border-color: var(--primary);
             background-color: var(--input-focus-bg);
-            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12), inset 0 1px 2px rgba(0, 0, 0, 0.02);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
         }
         .date-picker-wrapper svg {
             position: absolute;
-            left: 14px;
-            width: 18px;
-            height: 18px;
+            left: 12px;
+            width: 17px;
+            height: 17px;
             stroke: var(--primary);
             pointer-events: none;
         }
 
         .types-manager-box {
             background: #f1f5f9;
-            border: 2px dashed #cbd5e1;
+            border: 1.5px dashed #cbd5e1;
             border-radius: 12px;
-            padding: 16px;
+            padding: 12px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
             transition: border-color 0.2s;
         }
         .types-manager-box:focus-within {
@@ -853,26 +935,25 @@
         .types-chips-container {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            max-height: 130px;
+            gap: 6px;
+            max-height: 110px;
             overflow-y: auto;
         }
         .type-pill {
             background: white;
             border: 1px solid #cbd5e1;
-            padding: 6px 14px;
+            padding: 5px 12px;
             border-radius: 20px;
-            font-size: 13px;
+            font-size: 12.5px;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             font-weight: 500;
             box-shadow: 0 1px 2px rgba(0,0,0,0.04);
             transition: all 0.2s;
         }
         .type-pill:hover {
             border-color: var(--primary);
-            box-shadow: 0 2px 4px rgba(79, 70, 229, 0.1);
         }
         .type-pill button {
             background: none; border: none; cursor: pointer; color: var(--text-muted); 
@@ -889,21 +970,22 @@
         .modal-actions {
             display: flex;
             justify-content: flex-end;
-            gap: 12px;
+            gap: 10px;
             border-top: 2px solid #f1f5f9;
-            padding-top: 20px;
+            padding-top: 14px;
+            flex-shrink: 0;
         }
 
-        .details-list { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+        .details-list { display: flex; flex-direction: column; gap: 14px; }
 
         .detail-card {
             border-radius: 14px;
-            padding: 20px;
+            padding: 18px;
             color: #ffffff;
             box-shadow: 0 10px 20px -5px rgba(0,0,0,0.15);
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
             position: relative;
             overflow: hidden;
             transition: transform 0.2s ease;
@@ -921,13 +1003,13 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 700;
         }
 
         .detail-card-divider {
             width: 1.5px;
-            height: 16px;
+            height: 15px;
             background: rgba(255, 255, 255, 0.4);
         }
 
@@ -935,24 +1017,24 @@
             display: flex;
             flex-direction: column;
             gap: 6px;
-            background: rgba(0, 0, 0, 0.12);
-            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.14);
+            padding: 10px 14px;
             border-radius: 10px;
             backdrop-filter: blur(4px);
         }
 
         .detail-period {
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 500;
-            opacity: 0.9;
+            opacity: 0.92;
             display: flex;
             align-items: center;
             gap: 6px;
         }
 
         .detail-desc {
-            font-size: 14px;
-            line-height: 1.5;
+            font-size: 13.5px;
+            line-height: 1.45;
             opacity: 0.95;
         }
 
@@ -960,14 +1042,14 @@
             display: flex;
             justify-content: flex-end;
             gap: 8px;
-            margin-top: 4px;
+            margin-top: 2px;
         }
 
         .detail-btn-action {
             background: rgba(255, 255, 255, 0.2);
             border: 1px solid rgba(255, 255, 255, 0.3);
             color: white;
-            padding: 6px 14px;
+            padding: 5px 13px;
             border-radius: 8px;
             font-size: 12px;
             font-weight: 600;
@@ -984,12 +1066,12 @@
 
         .mini-cal-wrapper {
             background: #f8fafc;
-            border: 2px solid var(--border-color);
+            border: 1.5px solid var(--border-color);
             border-radius: 12px;
-            padding: 16px;
+            padding: 14px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
         }
         .mini-cal-grid {
             display: grid;
@@ -998,9 +1080,9 @@
             text-align: center;
         }
         .mini-cal-day {
-            padding: 8px;
+            padding: 7px;
             border-radius: 6px;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 500;
             background: #ffffff;
             border: 1px solid var(--border-color);
@@ -1032,7 +1114,7 @@
         .custom-popup-overlay {
             display: none;
             position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
+            inset: 0;
             background: rgba(15, 23, 42, 0.55);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
@@ -1045,16 +1127,16 @@
 
         .custom-popup-box {
             background: #ffffff;
-            padding: 32px;
-            border-radius: 24px;
+            padding: 28px;
+            border-radius: 22px;
             width: 100%;
-            max-width: 420px;
+            max-width: 410px;
             box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(226, 232, 240, 0.8);
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
-            gap: 20px;
+            gap: 18px;
             animation: modernPopupAppear 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         @keyframes modernPopupAppear {
@@ -1063,8 +1145,8 @@
         }
 
         .popup-icon-wrapper {
-            width: 60px;
-            height: 60px;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
             background: #fee2e2;
             color: var(--danger);
@@ -1073,8 +1155,8 @@
             justify-content: center;
         }
         .popup-icon-wrapper svg {
-            width: 28px;
-            height: 28px;
+            width: 26px;
+            height: 26px;
             stroke: currentColor;
             stroke-width: 2.5;
         }
@@ -1082,48 +1164,48 @@
         .popup-content-area {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
         }
         .popup-content-area h4 {
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 700;
             color: #0f172a;
         }
         .popup-content-area p {
-            font-size: 14px;
+            font-size: 13.5px;
             color: var(--text-muted);
-            line-height: 1.5;
+            line-height: 1.45;
         }
 
         .popup-actions-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            gap: 10px;
             width: 100%;
-            margin-top: 4px;
+            margin-top: 2px;
         }
 
         #toastContainer {
             position: fixed;
-            top: 20px;
-            right: 20px;
+            top: 16px;
+            right: 16px;
             z-index: 9999;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
         .toast-msg {
             background: #1e293b;
             color: white;
-            padding: 14px 20px;
+            padding: 12px 18px;
             border-radius: 8px;
             box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2);
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 500;
             display: flex;
             align-items: center;
             gap: 10px;
-            min-width: 300px;
+            min-width: 280px;
             animation: slideInFromRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         .toast-msg.error { background: var(--danger); }
@@ -1141,30 +1223,30 @@
         #loaderOverlay {
             display: flex;
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
+            inset: 0;
             background: rgba(15, 23, 42, 0.6);
             backdrop-filter: blur(6px);
             z-index: 2000;
             justify-content: center;
             align-items: center;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
             transition: opacity 0.3s ease;
         }
         .spinner-box {
-            width: 64px;
-            height: 64px;
-            border: 5px solid rgba(255, 255, 255, 0.2);
-            border-top: 5px solid #ffffff;
+            width: 56px;
+            height: 56px;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-top: 4px solid #ffffff;
             border-radius: 50%;
             animation: spin 0.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
             box-shadow: 0 0 20px rgba(79, 70, 229, 0.5);
         }
         .loader-text {
             color: #ffffff;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
         }
         @keyframes spin {
             0% { transform: rotate(0deg); }
@@ -1179,7 +1261,7 @@
         }
         @media (max-width: 768px) {
             body {
-                padding: 0.2cm 8px 12px 8px;
+                padding: 0.2cm 8px 10px 8px;
             }
             .login-card {
                 padding: 20px;
@@ -1191,9 +1273,9 @@
             }
             header {
                 flex-direction: column;
-                gap: 10px;
+                gap: 8px;
                 align-items: stretch;
-                padding: 12px;
+                padding: 8px 12px;
             }
             .header-actions {
                 justify-content: space-between;
@@ -1206,9 +1288,9 @@
                 padding: 12px;
             }
             .modal-content {
-                padding: 20px;
-                max-height: 90vh;
-                gap: 16px;
+                padding: 18px;
+                max-height: 92vh;
+                gap: 14px;
             }
             .form-grid {
                 grid-template-columns: 1fr;
@@ -1237,7 +1319,7 @@
         }
     </style>
 </head>
-<body>
+<body class="login-locked">
 
     <!-- LOGIN SCREEN -->
     <div id="loginScreen">
@@ -1248,24 +1330,17 @@
         <div class="login-card">
             <div class="login-header-row">
                 <div class="login-logo-svg-wrap">
-                    <!-- უკანა ფონის გარეშე ანიმაციური SVG (კალენდარი ივსება რიცხვებით) -->
                     <svg class="anim-cal-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- კალენდრის კორპუსი -->
                         <rect x="6" y="12" width="52" height="46" rx="8" stroke="#4f46e5" stroke-width="3" fill="none"/>
-                        <!-- ზედა ზოლი -->
                         <path d="M6 24H58" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
-                        <!-- კალენდრის სამაგრები -->
                         <line x1="20" y1="6" x2="20" y2="15" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round"/>
                         <line x1="44" y1="6" x2="44" y2="15" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round"/>
-                        <!-- ანიმაციური რიცხვები -->
                         <text x="18" y="34" text-anchor="middle" class="cal-num cal-num-1">1</text>
                         <text x="32" y="34" text-anchor="middle" class="cal-num cal-num-2">2</text>
                         <text x="46" y="34" text-anchor="middle" class="cal-num cal-num-3">3</text>
-
                         <text x="18" y="44" text-anchor="middle" class="cal-num cal-num-4">4</text>
                         <text x="32" y="44" text-anchor="middle" class="cal-num cal-num-5">5</text>
                         <text x="46" y="44" text-anchor="middle" class="cal-num cal-num-6">6</text>
-
                         <text x="18" y="54" text-anchor="middle" class="cal-num cal-num-7">7</text>
                         <text x="32" y="54" text-anchor="middle" class="cal-num cal-num-8">8</text>
                         <text x="46" y="54" text-anchor="middle" class="cal-num cal-num-9">9</text>
@@ -1299,8 +1374,8 @@
                 <input type="text" id="customPopupInput" class="form-control" placeholder="">
             </div>
             <div class="popup-actions-grid" id="popupActionsGrid">
-                <button class="btn btn-outline" id="customPopupCancelBtn" onclick="closeCustomPopup(false)" style="justify-content: center; padding: 12px;">abbrechen</button>
-                <button class="btn btn-danger" id="customPopupConfirmBtn" onclick="closeCustomPopup(true)" style="justify-content: center; padding: 12px;" data-action-type="delete">löschen</button>
+                <button class="btn btn-outline" id="customPopupCancelBtn" onclick="closeCustomPopup(false)" style="justify-content: center; padding: 10px;">abbrechen</button>
+                <button class="btn btn-danger" id="customPopupConfirmBtn" onclick="closeCustomPopup(true)" style="justify-content: center; padding: 10px;" data-action-type="delete">löschen</button>
             </div>
         </div>
     </div>
@@ -1313,7 +1388,7 @@
 
     <div id="toastContainer"></div>
 
-    <!-- HEADER (0.2 სმ ზედა კიდიდან) -->
+    <!-- COMPACT HEADER (0.2 სმ ზედა კიდიდან) -->
     <header>
         <a class="logo-area" onclick="refreshSystemWithoutReload(); return false;" href="#">
             <svg viewBox="0 0 24 24">
@@ -1329,11 +1404,11 @@
             </div>
 
             <button class="btn btn-primary" onclick="openEventModal()">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 Termin erstellen
             </button>
             <button class="btn btn-danger" onclick="confirmLogout()">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 22H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h5"></path><polyline points="17 16 21 12 17 8"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 22H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h5"></path><polyline points="17 16 21 12 17 8"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
                 abmelden
             </button>
         </div>
@@ -1341,7 +1416,7 @@
 
     <!-- DAILY ALERT BANNER (0.2 სმ header-იდან) -->
     <div class="daily-alert-banner" id="dailyAlertBanner">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
         <span id="alertText">wird geladen...</span>
     </div>
 
@@ -1350,12 +1425,12 @@
         <div class="calendar-header">
             <div class="month-display" id="monthDisplay">Wochenübersicht</div>
             <div class="nav-buttons">
-                <button class="btn btn-outline" onclick="changeDateRange(-1)">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <button class="btn btn-outline btn-sm" onclick="changeDateRange(-1)">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 </button>
-                <button class="btn btn-outline" onclick="goToCurrentDate()" style="font-weight: 600;">Heute</button>
-                <button class="btn btn-outline" onclick="changeDateRange(1)">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                <button class="btn btn-outline btn-sm" onclick="goToCurrentDate()" style="font-weight: 600;">Heute</button>
+                <button class="btn btn-outline btn-sm" onclick="changeDateRange(1)">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </button>
             </div>
         </div>
@@ -1363,7 +1438,7 @@
         <div id="calendarViewport"></div>
     </div>
 
-    <!-- Event Add/Edit Modal -->
+    <!-- Event Add/Edit Modal (Scroll inside the box) -->
     <div class="modal" id="eventModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -1373,68 +1448,70 @@
                 </button>
             </div>
 
-            <div class="form-grid">
-                <div class="form-group full">
-                    <label for="eventTitle">Bezeichnung</label>
-                    <input type="text" id="eventTitle" class="form-control required-field" placeholder="" onblur="validateField(this)">
-                </div>
-
-                <div class="form-group">
-                    <label for="eventStartDate">Beginn</label>
-                    <div class="date-picker-wrapper">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                        <input type="date" id="eventStartDate" class="required-field" onblur="validateField(this)">
+            <div class="modal-scroll-body">
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label for="eventTitle">Bezeichnung</label>
+                        <input type="text" id="eventTitle" class="form-control required-field" placeholder="" onblur="validateField(this)">
                     </div>
-                </div>
 
-                <div class="form-group">
-                    <label for="eventEndDate">End</label>
-                    <div class="date-picker-wrapper">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                        <input type="date" id="eventEndDate" onblur="validateField(this)">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="startTime">Beginnzeit</label>
-                    <input type="text" id="startTime" class="form-control" placeholder="HH:MM" maxlength="5" oninput="autoFormatStartTime(this)">
-                </div>
-
-                <div class="form-group">
-                    <label for="endTime">Endzeit</label>
-                    <input type="text" id="endTime" class="form-control" placeholder="HH:MM" maxlength="5" oninput="autoFormatEndTime(this)" onblur="validateEndTime(this)">
-                </div>
-
-                <div class="form-group">
-                    <label for="eventPriority">Prioritätsstufe</label>
-                    <select id="eventPriority" class="form-control">
-                        <option value="1">Höchste Priorität</option>
-                        <option value="2">Erheblich</option>
-                        <option value="3" selected>Standard</option>
-                        <option value="4">Nachrangig</option>
-                        <option value="5">Marginal</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="eventType">Kategorie</label>
-                    <select id="eventType" class="form-control"></select>
-                </div>
-
-                <div class="form-group full">
-                    <label>Kategorienverwaltung</label>
-                    <div class="types-manager-box">
-                        <div style="display: flex; gap: 10px;">
-                            <input type="text" id="newTypeName" class="form-control" placeholder="" style="flex:1; background: #ffffff;">
-                            <button class="btn btn-primary" onclick="addNewType()" style="padding: 0 20px;">hinzufügen</button>
+                    <div class="form-group">
+                        <label for="eventStartDate">Beginn</label>
+                        <div class="date-picker-wrapper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            <input type="date" id="eventStartDate" class="required-field" onblur="validateField(this)">
                         </div>
-                        <div class="types-chips-container" id="typesManageList"></div>
                     </div>
-                </div>
 
-                <div class="form-group full">
-                    <label for="eventDesc">Detaillierte Beschreibung</label>
-                    <textarea id="eventDesc" class="form-control" rows="3" placeholder=""></textarea>
+                    <div class="form-group">
+                        <label for="eventEndDate">End</label>
+                        <div class="date-picker-wrapper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            <input type="date" id="eventEndDate" onblur="validateField(this)">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="startTime">Beginnzeit</label>
+                        <input type="text" id="startTime" class="form-control" placeholder="HH:MM" maxlength="5" oninput="autoFormatStartTime(this)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endTime">Endzeit</label>
+                        <input type="text" id="endTime" class="form-control" placeholder="HH:MM" maxlength="5" oninput="autoFormatEndTime(this)" onblur="validateEndTime(this)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventPriority">Prioritätsstufe</label>
+                        <select id="eventPriority" class="form-control">
+                            <option value="1">Höchste Priorität</option>
+                            <option value="2">Erheblich</option>
+                            <option value="3" selected>Standard</option>
+                            <option value="4">Nachrangig</option>
+                            <option value="5">Marginal</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventType">Kategorie</label>
+                        <select id="eventType" class="form-control"></select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Kategorienverwaltung</label>
+                        <div class="types-manager-box">
+                            <div style="display: flex; gap: 10px;">
+                                <input type="text" id="newTypeName" class="form-control" placeholder="" style="flex:1; background: #ffffff;">
+                                <button class="btn btn-primary" onclick="addNewType()" style="padding: 0 18px;">hinzufügen</button>
+                            </div>
+                            <div class="types-chips-container" id="typesManageList"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="eventDesc">Detaillierte Beschreibung</label>
+                        <textarea id="eventDesc" class="form-control" rows="3" placeholder=""></textarea>
+                    </div>
                 </div>
             </div>
 
@@ -1447,7 +1524,7 @@
         </div>
     </div>
 
-    <!-- Day Details Modal -->
+    <!-- Day Details Modal (Scroll inside the box) -->
     <div class="modal" id="dayDetailsModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -1456,7 +1533,9 @@
                     <svg viewBox="0 0 24 24" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                 </button>
             </div>
-            <div class="details-list" id="dayDetailsList"></div>
+            <div class="modal-scroll-body">
+                <div class="details-list" id="dayDetailsList"></div>
+            </div>
         </div>
     </div>
 
@@ -1469,7 +1548,7 @@
                     <svg viewBox="0 0 24 24" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                 </button>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 10px;">
+            <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 6px;">
                 <p id="editModalEventTitle" style="font-weight: 600; font-size: 15px; color: var(--primary);"></p>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <button class="btn btn-outline" style="justify-content: flex-start; padding: 12px;" onclick="executeEditChoice(1)">Ausschließlich diesen Tag modifizieren</button>
@@ -1488,7 +1567,7 @@
                     <svg viewBox="0 0 24 24" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                 </button>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 10px;" id="deleteOptionsBody">
+            <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 6px;" id="deleteOptionsBody">
                 <p id="deleteModalEventTitle" style="font-weight: 600; font-size: 15px; color: var(--primary);"></p>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <button class="btn btn-outline" style="justify-content: flex-start; padding: 12px;" onclick="promptConfirmDeleteChoice(1)">Diesen spezifischen Tag entfernen</button>
@@ -1508,7 +1587,7 @@
                     <svg viewBox="0 0 24 24" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                 </button>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 10px;">
+            <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 6px;">
                 <div class="mini-cal-wrapper">
                     <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 14px;" id="miniCalHeader"></div>
                     <div class="mini-cal-grid" style="font-weight: 600; font-size: 11px; color: var(--text-muted);">
@@ -1516,7 +1595,7 @@
                     </div>
                     <div class="mini-cal-grid" id="miniCalDaysGrid"></div>
                 </div>
-                <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px;">
+                <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px;">
                     <button class="btn btn-outline btn-sm" onclick="closeCustomDeleteCalendarModal()">Zurück</button>
                     <button class="btn btn-danger btn-sm" onclick="confirmMiniCalDelete()">Bestätigen</button>
                 </div>
@@ -1540,7 +1619,7 @@
         const db = firebase.database();
 
         let currentDate = new Date();
-        let calendarMode = 'weekly'; // საწყისი პოზიცია: კვირის კალენდარი
+        let calendarMode = 'weekly';
         let events = {};
         let eventTypes = ["Arbeit", "Studium", "Privat"];
 
@@ -1568,22 +1647,52 @@
         };
 
         window.addEventListener('DOMContentLoaded', () => {
-            // Particles.js ინიციალიზაცია შესვლის გვერდზე
+            // დახვეწილი Particles.js კონფიგურაცია
             if (window.particlesJS) {
                 particlesJS('particles-js', {
                     particles: {
-                        number: { value: 60, density: { enable: true, value_area: 800 } },
-                        color: { value: "#4f46e5" },
+                        number: { value: 75, density: { enable: true, value_area: 850 } },
+                        color: { value: ["#4f46e5", "#0284c7", "#0d9488", "#6366f1"] },
                         shape: { type: "circle" },
-                        opacity: { value: 0.3, random: false },
-                        size: { value: 3, random: true },
-                        line_linked: { enable: true, distance: 150, color: "#4f46e5", opacity: 0.2, width: 1 },
-                        move: { enable: true, speed: 2, direction: "none", random: false, straight: false, out_mode: "out", bounce: false }
+                        opacity: {
+                            value: 0.45,
+                            random: true,
+                            anim: { enable: true, speed: 0.8, opacity_min: 0.15, sync: false }
+                        },
+                        size: {
+                            value: 3.5,
+                            random: true,
+                            anim: { enable: true, speed: 2, size_min: 1, sync: false }
+                        },
+                        line_linked: {
+                            enable: true,
+                            distance: 145,
+                            color: "#6366f1",
+                            opacity: 0.22,
+                            width: 1.1
+                        },
+                        move: {
+                            enable: true,
+                            speed: 1.4,
+                            direction: "none",
+                            random: true,
+                            straight: false,
+                            out_mode: "out",
+                            bounce: false,
+                            attract: { enable: true, rotateX: 600, rotateY: 1200 }
+                        }
                     },
                     interactivity: {
                         detect_on: "canvas",
-                        events: { onhover: { enable: true, mode: "grab" }, onclick: { enable: true, mode: "push" }, resize: true },
-                        modes: { grab: { distance: 140, line_linked: { opacity: 1 } }, push: { particles_nb: 4 } }
+                        events: {
+                            onhover: { enable: true, mode: "grab" },
+                            onclick: { enable: true, mode: "push" },
+                            resize: true
+                        },
+                        modes: {
+                            grab: { distance: 160, line_linked: { opacity: 0.55 } },
+                            push: { particles_nb: 3 }
+                        }
                     },
                     retina_detect: true
                 });
@@ -1592,7 +1701,10 @@
             const isAuth = sessionStorage.getItem('shogi_auth');
             if (isAuth !== 'true') {
                 document.getElementById('loginScreen').classList.add('active');
+                document.body.classList.add('login-locked');
                 hideLoader();
+            } else {
+                document.body.classList.remove('login-locked');
             }
 
             db.ref('shogi_data').on('value', (snapshot) => {
@@ -1619,7 +1731,6 @@
             });
         }
 
-        // შესვლა მხოლოდ კოდით: 200011
         function handleLogin(e) {
             e.preventDefault();
             const code = document.getElementById('loginCode').value.trim();
@@ -1627,6 +1738,7 @@
             if (code === '200011') {
                 sessionStorage.setItem('shogi_auth', 'true');
                 document.getElementById('loginScreen').classList.remove('active');
+                document.body.classList.remove('login-locked');
                 showToast("Authentifizierung erfolgreich durchgeführt.");
                 refreshSystemWithoutReload();
             } else {
@@ -1740,12 +1852,10 @@
 
             let html = `<div class="weekly-scroll-wrapper"><div class="weekly-board">`;
 
-            // მიმდინარე დროის სტაფილოსფერი სლაიდერი
-            html += `<div style="position: absolute; top: 0; bottom: 0; pointer-events: none; z-index: 25; left: calc(160px + (100% - 160px) * ${hourProgress});">
+            html += `<div style="position: absolute; top: 0; bottom: 0; pointer-events: none; z-index: 25; left: calc(150px + (100% - 150px) * ${hourProgress});">
                 <div class="current-time-slider-bar"></div>
             </div>`;
 
-            // 24-საათიანი სათაური
             html += `<div class="weekly-header-row">`;
             html += `<div class="sticky-day-column">Wochentag</div>`;
             for (let h = 0; h < 24; h++) {
@@ -1758,10 +1868,15 @@
                 const dateKey = toLocalISODate(d);
                 const formattedDate = formatDateFull(d);
                 const dayEvents = getEventsForDate(dateKey);
+                const count = dayEvents.length;
+                const hasEvents = count > 0;
                 const isToday = dateKey === todayKey;
                 const isPast = dateKey < todayKey;
 
-                html += `<div class="weekly-day-row ${isToday ? 'today-highlight' : ''} ${isPast ? 'past-date' : ''}" onclick="openDayDetails('${dateKey}')">`;
+                // თუ ტერმინი არ არის, დაჭერაზე popup არ იხსნება
+                const rowClickAttr = hasEvents ? `onclick="openDayDetails('${dateKey}')"` : '';
+
+                html += `<div class="weekly-day-row ${hasEvents ? 'has-events' : ''} ${isToday ? 'today-highlight' : ''} ${isPast ? 'past-date' : ''}" ${rowClickAttr}>`;
 
                 html += `<div class="weekly-day-label sticky-day-column">
                     <span class="weekly-day-name">${dayNames[idx]}</span>
@@ -1774,7 +1889,11 @@
 
                 html += `<div class="weekly-events-overlay">`;
 
-                const count = dayEvents.length;
+                // უჯრის ფიქსირებული სიმაღლეა 54px.
+                // 1 ტერმინზე ჩვეულებრივი ზომაა, ხოლო 2+ ტერმინზე ზომა და შრიფტი მცირდება ისე, რომ არ გადაფარონ ერთმანეთი და სამივე დეტალი (სახელი, კატეგორია, დრო) გამოჩნდეს
+                const rowInnerHeight = 50;
+                const baseTop = 2;
+
                 dayEvents.forEach((ev, evIdx) => {
                     let leftPerc = 0;
                     let widthPerc = 100;
@@ -1783,33 +1902,78 @@
                         const [sh, sm] = ev.startTime.split(':').map(Number);
                         const startMins = (isNaN(sh) ? 0 : sh) * 60 + (isNaN(sm) ? 0 : sm);
 
-                        let endMins = startMins + 120; // თუ Endzeit არ არის მითითებული, ვიზუალურად 2 სთ
+                        let endMins = startMins + 120;
                         if (ev.endTime && ev.endTime.includes(':')) {
                             const [eh, em] = ev.endTime.split(':').map(Number);
                             endMins = (isNaN(eh) ? 0 : eh) * 60 + (isNaN(em) ? 0 : em);
                             if (endMins <= startMins) endMins += 24 * 60;
                         }
                         const visualEndMins = endMins > 24 * 60 ? 24 * 60 : endMins;
-                        const durationMins = Math.max(visualEndMins - startMins, 45);
+                        const durationMins = Math.max(visualEndMins - startMins, 60);
 
                         leftPerc = (startMins / (24 * 60)) * 100;
-                        widthPerc = (durationMins / (24 * 60)) * 100;
+                        widthPerc = Math.max((durationMins / (24 * 60)) * 100, 7.5);
+                        if (leftPerc + widthPerc > 100) {
+                            widthPerc = 100 - leftPerc;
+                        }
                     }
 
                     const bgColor = priorityColors[ev.priority] || 'var(--primary)';
                     const timeStr = ev.startTime ? `${ev.startTime}${ev.endTime ? '-' + ev.endTime : ''}` : 'Ganztägig';
 
-                    // თუ ერთ დღეს რამდენიმე ივენთია, ვანაწილებთ სიმაღლეში
-                    const topPx = count > 1 ? (6 + evIdx * Math.floor(60 / count)) : 10;
-                    const heightPx = count > 1 ? Math.max(Math.floor(60 / count) - 3, 24) : 55;
+                    if (count === 1) {
+                        html += `<div onclick="event.stopPropagation(); openDayDetails('${dateKey}')" style="left: ${leftPerc}%; width: ${widthPerc}%; top: 4px; height: 46px; padding: 4px 8px; background-color: ${bgColor}; display: flex; flex-direction: column; justify-content: space-between;" class="weekly-event-block" title="${ev.title} | ${ev.type} | ${timeStr}">
+                            <div style="display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; gap: 4px; overflow: hidden; line-height: 1.15;">
+                                <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${ev.title}</span>
+                                <span style="background: rgba(0,0,0,0.22); padding: 1px 5px; border-radius: 4px; font-size: 9px; flex-shrink: 0;">${ev.type}</span>
+                            </div>
+                            <div style="font-size: 9.5px; font-weight: 500; opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.1;">${timeStr}</div>
+                        </div>`;
+                    } else {
+                        const gap = count <= 3 ? 2 : 1;
+                        const totalGaps = (count - 1) * gap;
+                        const itemHeight = Math.max((rowInnerHeight - totalGaps) / count, 6);
+                        const topPos = baseTop + evIdx * (itemHeight + gap);
 
-                    html += `<div onclick="event.stopPropagation(); openDayDetails('${dateKey}')" style="left: ${leftPerc}%; width: ${widthPerc}%; top: ${topPx}px; height: ${heightPx}px; background-color: ${bgColor};" class="weekly-event-block" title="${ev.title} (${ev.type}) | ${timeStr}">
-                        <div style="display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; gap: 4px; overflow: hidden;">
-                            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${ev.title}</span>
-                            <span style="background: rgba(0,0,0,0.2); padding: 1px 5px; border-radius: 4px; font-size: 9px; flex-shrink: 0;">${ev.type}</span>
-                        </div>
-                        ${heightPx >= 40 ? `<div style="font-size: 10px; font-weight: 500; opacity: 0.9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${timeStr}</div>` : ''}
-                    </div>`;
+                        let titleFont = 9.5;
+                        let metaFont = 8.5;
+                        let padY = 1;
+                        let padX = 5;
+                        let radius = 4;
+
+                        if (count === 2) {
+                            titleFont = 9.5;
+                            metaFont = 8.5;
+                            padX = 6;
+                            radius = 5;
+                        } else if (count === 3) {
+                            titleFont = 8;
+                            metaFont = 7.2;
+                            padX = 4;
+                            padY = 0;
+                            radius = 3.5;
+                        } else if (count === 4) {
+                            titleFont = 7;
+                            metaFont = 6.5;
+                            padX = 3;
+                            padY = 0;
+                            radius = 3;
+                        } else {
+                            titleFont = Math.max(5.5, Math.floor(26 / count));
+                            metaFont = Math.max(5, Math.floor(24 / count));
+                            padX = 2;
+                            padY = 0;
+                            radius = 2;
+                        }
+
+                        html += `<div onclick="event.stopPropagation(); openDayDetails('${dateKey}')" style="left: ${leftPerc}%; width: ${widthPerc}%; top: ${topPos}px; height: ${itemHeight}px; padding: ${padY}px ${padX}px; border-radius: ${radius}px; background-color: ${bgColor}; display: flex; align-items: center; justify-content: space-between; gap: 4px;" class="weekly-event-block" title="${ev.title} | ${ev.type} | ${timeStr}">
+                            <div style="display: flex; align-items: center; gap: 4px; overflow: hidden; min-width: 0; flex: 1; line-height: 1;">
+                                <span style="font-size: ${titleFont}px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${ev.title}</span>
+                                <span style="font-size: ${metaFont}px; font-weight: 600; background: rgba(0,0,0,0.22); padding: 0.5px 3.5px; border-radius: 2.5px; white-space: nowrap; flex-shrink: 0;">${ev.type}</span>
+                            </div>
+                            <span style="font-size: ${metaFont}px; font-weight: 500; opacity: 0.95; white-space: nowrap; flex-shrink: 0; line-height: 1;">${timeStr}</span>
+                        </div>`;
+                    }
                 });
 
                 html += `</div></div>`;
@@ -1846,26 +2010,37 @@
                 const displayDate = `${formattedDay}.${formattedMonth}.${year}`;
 
                 const dayEvents = getEventsForDate(dateKey);
+                const hasEvents = dayEvents.length > 0;
                 const isToday = dateKey === todayKey;
                 const isPast = dateKey < todayKey;
 
-                html += `<div class="monthly-cell ${isToday ? 'today-highlight' : ''} ${isPast ? 'past-date' : ''}" onclick="openDayDetails('${dateKey}')">
-                    <div class="monthly-date-label">${displayDate}</div>`;
+                // თუ ტერმინი არ არის, დაჭერაზე არაფერი იხსნება
+                const cellClickAttr = hasEvents ? `onclick="openDayDetails('${dateKey}')"` : '';
+                const extraCount = dayEvents.length > 2 ? (dayEvents.length - 2) : 0;
 
-                if (dayEvents.length > 0) {
+                html += `<div class="monthly-cell ${hasEvents ? 'has-events' : ''} ${isToday ? 'today-highlight' : ''} ${isPast ? 'past-date' : ''}" ${cellClickAttr}>
+                    <div class="monthly-cell-header">
+                        <div class="monthly-date-label">${displayDate}</div>
+                        ${extraCount > 0 ? `<div class="monthly-more-badge">+ ${extraCount} Termin</div>` : ''}
+                    </div>`;
+
+                if (hasEvents) {
+                    const visibleEvents = dayEvents.slice(0, 2);
                     html += `<div class="monthly-events-list">`;
-                    dayEvents.forEach(ev => {
+                    visibleEvents.forEach(ev => {
                         const bgColor = priorityColors[ev.priority] || 'var(--primary)';
                         const timeStr = ev.startTime ? `${ev.startTime}${ev.endTime ? ' - ' + ev.endTime : ''}` : 'Keine Zeit';
                         html += `<div class="event-chip" style="background-color: ${bgColor};">
-                            <div class="event-chip-top">${ev.title}</div>
-                            <div class="event-chip-type">${ev.type}</div>
+                            <div class="event-chip-row-top">
+                                <span class="event-chip-top">${ev.title}</span>
+                                <span class="event-chip-type">${ev.type}</span>
+                            </div>
                             <div class="event-chip-time">${timeStr}</div>
                         </div>`;
                     });
                     html += `</div>`;
                 } else {
-                    html += `<div style="font-size: 10px; color: #cbd5e1; font-style: italic; padding-top: 4px; position: relative; z-index: 20;">Keine Termine</div>`;
+                    html += `<div style="font-size: 9.5px; color: #cbd5e1; font-style: italic; padding-top: 4px; position: relative; z-index: 20;">Keine Termine</div>`;
                 }
 
                 html += `</div>`;
@@ -1914,7 +2089,8 @@
                             <span style="position: relative; z-index: 20;">${d}</span>
                         </div>`;
                     } else {
-                        html += `<div onclick="openDayDetails('${dateKey}')" class="yearly-day-cell ${isToday ? 'today-highlight' : ''}">
+                        // ცარიელ დღეზე onclick არ ემატება
+                        html += `<div class="yearly-day-cell ${isToday ? 'today-highlight' : ''}">
                             <span style="position: relative; z-index: 20;">${d}</span>
                         </div>`;
                     }
@@ -2330,6 +2506,10 @@
         }
 
         function openDayDetails(dateKey) {
+            // თუ ამ დღეს ტერმინი არ არის, popup არ იხსნება
+            const dayEvents = getEventsForDate(dateKey);
+            if (dayEvents.length === 0) return;
+
             currentActiveDayForKey = dateKey;
             const [y, m, d] = dateKey.split('-');
             document.getElementById('dayDetailsTitle').innerText = `${d}.${m}.${y} - Tagesbezogene Termine`;
@@ -2402,7 +2582,7 @@
             });
 
             if (!foundAny) {
-                listContainer.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:30px; font-weight: 500;">Für das ausgewählte Datum sind keine Termine verzeichnet.</div>`;
+                closeDayDetailsModal();
             }
         }
 
@@ -2580,6 +2760,7 @@
                     }
                     syncToFirebase();
                     renderCalendar();
+                    updateDailyBanner();
                     if (currentActiveDayForKey) renderDayDetailsList(currentActiveDayForKey);
                     hideLoader();
                     showToast("Ausgewählter Tag wurde entfernt.");
@@ -2591,6 +2772,7 @@
                     delete events[activeDeleteEventId];
                     syncToFirebase();
                     renderCalendar();
+                    updateDailyBanner();
                     if (currentActiveDayForKey) renderDayDetailsList(currentActiveDayForKey);
                     hideLoader();
                     showToast("Gesamter Termin erfolgreich gelöscht.");
@@ -2721,6 +2903,7 @@
                             syncToFirebase();
                             closeCustomDeleteCalendarModal();
                             renderCalendar();
+                            updateDailyBanner();
                             if (currentActiveDayForKey) {
                                 renderDayDetailsList(currentActiveDayForKey);
                             }

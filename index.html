@@ -79,25 +79,31 @@
             inset: 0;
             width: 100vw;
             height: 100vh;
-            background: radial-gradient(circle at 15% 20%, #eef2ff 0%, transparent 45%),
-                        radial-gradient(circle at 85% 80%, #e0f2fe 0%, transparent 45%),
-                        radial-gradient(circle at 50% 50%, #f0fdfa 0%, #f8fafc 100%);
+            background: radial-gradient(circle at 15% 20%, #e0e7ff 0%, transparent 50%),
+                        radial-gradient(circle at 85% 80%, #bae6fd 0%, transparent 50%),
+                        linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #f0fdfa 100%);
             z-index: 5000;
             justify-content: center;
             align-items: center;
             padding: 20px;
             overflow: hidden;
-             overscroll-behavior: none;
+            overscroll-behavior: none;
         }
         #loginScreen.active { display: flex; }
 
         #particles-js {
             position: absolute;
-            inset: 0;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
-            z-index: 1;
+            z-index: 2;
             pointer-events: auto;
+        }
+        #particles-js canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
         }
 
         @keyframes floatBg {
@@ -109,22 +115,22 @@
             position: absolute;
             top: -140px; left: -140px;
             width: 520px; height: 520px;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(99, 102, 241, 0) 70%);
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, rgba(99, 102, 241, 0) 70%);
             border-radius: 50%;
             filter: blur(45px);
             pointer-events: none;
-            z-index: 0;
+            z-index: 1;
             animation: floatBg 12s ease-in-out infinite;
         }
         .floating-shape-2 {
             position: absolute;
             bottom: -140px; right: -140px;
             width: 520px; height: 520px;
-            background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, rgba(20, 184, 166, 0) 70%);
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.14) 0%, rgba(20, 184, 166, 0) 70%);
             border-radius: 50%;
             filter: blur(45px);
             pointer-events: none;
-            z-index: 0;
+            z-index: 1;
             animation: floatBg 15s ease-in-out infinite reverse;
         }
 
@@ -198,7 +204,6 @@
             90%, 100% { opacity: 0; transform: scale(0.6); }
         }
 
-        /* გლუვი შრიფტი და რბილი გრადიენტული ფერები ShogiKalender-ისთვის */
         .login-title-area h2 {
             font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             font-size: 27px;
@@ -276,12 +281,12 @@
             margin-top: 0;
             margin-bottom: 0.2cm;
             background: var(--card-bg);
-            /* შემცირებული სიმაღლე */
             padding: 6px 16px;
             min-height: 44px;
             border-radius: 10px;
             box-shadow: var(--shadow);
             border: 1px solid #e2e8f0;
+            flex-shrink: 0;
         }
 
         .logo-area {
@@ -346,6 +351,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-shrink: 0;
         }
 
         .btn {
@@ -368,7 +374,7 @@
         .btn-danger:hover { background-color: var(--danger); color: white; }
         .btn-sm { padding: 5px 10px; font-size: 11.5px; }
 
-        /* ==================== CALENDAR CONTAINER & VIEWS ==================== */
+        /* ==================== CALENDAR CONTAINER & FULL-PANEL STRETCH ==================== */
         .calendar-container {
             background: var(--card-bg);
             border-radius: var(--radius);
@@ -378,7 +384,7 @@
             flex: 1;
             display: flex;
             flex-direction: column;
-            height: fit-content;
+            min-height: 0;
         }
 
         .calendar-header {
@@ -386,6 +392,7 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 10px;
+            flex-shrink: 0;
         }
         .month-display { font-size: 17px; font-weight: 700; color: #0f172a; }
 
@@ -400,8 +407,10 @@
             border-radius: 12px;
             overflow: hidden;
             background: #ffffff;
+            flex: 1;
             display: flex;
             flex-direction: column;
+            min-height: 0;
         }
 
         /* დღევანდელი დღის ციმციმის ანიმაცია სტაფილოსფერი (Orange) აქცენტით */
@@ -431,15 +440,18 @@
             border-radius: inherit;
         }
 
-        /* ==================== WEEKLY VIEW (COMPACT ROWS & SCALING EVENTS) ==================== */
+        /* ==================== WEEKLY VIEW (NO HORIZONTAL SCROLL & 1.7x HEIGHT) ==================== */
         .weekly-scroll-wrapper {
-            overflow-x: auto;
+            overflow-x: hidden;
             flex: 1;
             display: flex;
             flex-direction: column;
+            width: 100%;
         }
         .weekly-board {
-            min-width: 1550px;
+            width: 100%;
+            min-width: 0;
+            flex: 1;
             display: flex;
             flex-direction: column;
             position: relative;
@@ -448,8 +460,8 @@
             position: absolute;
             top: 0;
             bottom: 0;
-            width: 38px;
-            background-color: rgba(249, 115, 22, 0.55);
+            width: 30px;
+            background-color: rgba(249, 115, 22, 0.52);
             pointer-events: none;
             z-index: 25;
             transform: translateX(-50%);
@@ -458,20 +470,23 @@
         }
         .weekly-header-row {
             display: grid;
-            grid-template-columns: 150px repeat(24, minmax(56px, 1fr));
+            grid-template-columns: 90px repeat(24, minmax(0, 1fr));
             border-bottom: 1px solid #cbd5e1;
             background: #f8fafc;
             position: sticky;
             top: 0;
             z-index: 20;
+            flex-shrink: 0;
         }
         .weekly-hour-cell {
-            padding: 6px 2px;
+            padding: 6px 1px;
             text-align: center;
             border-right: 1px solid #e2e8f0;
-            font-size: 10.5px;
+            font-size: 9.5px;
             font-weight: 600;
             color: #64748b;
+            white-space: nowrap;
+            overflow: hidden;
         }
         .weekly-hour-cell:last-child { border-right: none; }
 
@@ -484,23 +499,27 @@
         }
         .weekly-header-row .sticky-day-column {
             background-color: #f8fafc !important;
-            padding: 6px 10px;
-            font-size: 11.5px;
+            padding: 6px 4px;
+            font-size: 10.5px;
             font-weight: 700;
             color: #64748b;
             display: flex;
             align-items: center;
             justify-content: center;
         }
-        /* შემცირებული კვირის დღის უჯრის სიმაღლე (ფიქსირებული 54px) */
+        .weekly-days-body {
+            flex: 1;
+            display: grid;
+            /* 1.7-ჯერ გაზრდილი სიმაღლე (92px მინიმუმი) + ავტომატური გაჭიმვა დიდ ეკრანებზე */
+            grid-template-rows: repeat(7, minmax(92px, 1fr));
+        }
         .weekly-day-row {
             display: grid;
-            grid-template-columns: 150px repeat(24, minmax(56px, 1fr));
+            grid-template-columns: 90px repeat(24, minmax(0, 1fr));
             grid-template-rows: 1fr;
             border-bottom: 1px solid #e2e8f0;
-            height: 54px;
-            min-height: 54px;
-            max-height: 54px;
+            min-height: 92px;
+            height: 100%;
             align-items: center;
             position: relative;
             transition: background-color 0.15s;
@@ -519,24 +538,29 @@
             opacity: 0.8;
         }
         .weekly-day-label {
-            padding: 6px 10px;
+            padding: 6px 6px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             height: 100%;
             grid-row: 1;
             grid-column: 1;
+            overflow: hidden;
         }
         .weekly-day-name {
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 700;
             color: #059669;
-            line-height: 1.15;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .weekly-day-date {
-            font-size: 10px;
+            font-size: 9.5px;
             color: #64748b;
-            margin-top: 1px;
+            margin-top: 2px;
+            white-space: nowrap;
         }
         .weekly-bg-cell {
             border-right: 1px solid #f1f5f9;
@@ -555,14 +579,14 @@
         .weekly-event-block {
             position: absolute;
             color: #ffffff;
-            border-radius: 6px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+            border-radius: 7px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
             cursor: pointer;
             transition: filter 0.15s ease;
             z-index: 20;
             overflow: hidden;
             pointer-events: auto;
-            border: 1px solid rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.24);
         }
         .weekly-event-block:hover {
             filter: brightness(1.08);
@@ -572,7 +596,7 @@
             filter: saturate(0.55) brightness(0.88);
         }
 
-        /* ==================== MONTHLY VIEW (CLEAR CELL SEPARATION & +... TERMIN) ==================== */
+        /* ==================== MONTHLY VIEW ==================== */
         .monthly-title-bar {
             padding: 10px;
             background: #f8fafc;
@@ -581,6 +605,7 @@
             font-weight: 700;
             font-size: 14px;
             color: #1e293b;
+            flex-shrink: 0;
         }
         .monthly-weekdays {
             display: grid;
@@ -592,18 +617,21 @@
             font-weight: 700;
             font-size: 11.5px;
             color: #475569;
+            flex-shrink: 0;
         }
         .monthly-grid {
+            flex: 1;
             display: grid;
             grid-template-columns: repeat(7, 1fr);
-            grid-auto-rows: 98px;
+            grid-auto-rows: minmax(98px, 1fr);
             gap: 6px;
             padding: 6px 8px 8px 8px;
             background: #e2e8f0;
         }
         .monthly-cell {
             padding: 6px 7px;
-            height: 98px;
+            min-height: 98px;
+            height: 100%;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
             display: flex;
@@ -727,8 +755,10 @@
             font-weight: 700;
             font-size: 18px;
             color: #1e293b;
+            flex-shrink: 0;
         }
         .yearly-months-grid {
+            flex: 1;
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 16px;
@@ -764,6 +794,7 @@
             gap: 3px;
             font-size: 10.5px;
             text-align: center;
+            flex: 1;
         }
         .yearly-day-cell {
             padding: 4px 0;
@@ -773,6 +804,9 @@
             border: 1px solid #e2e8f0;
             cursor: default;
             position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             transition: transform 0.15s ease, background-color 0.15s ease;
         }
         .yearly-day-cell.has-event {
@@ -790,7 +824,7 @@
             filter: saturate(0.55) brightness(0.88);
         }
 
-        /* ==================== MODALS (SCROLL INSIDE THE BOX) ==================== */
+        /* ==================== MODALS (CUSTOM SPACING 0.5cm TOP/BOTTOM, 1.5cm LEFT/RIGHT) ==================== */
         .modal {
             display: none;
             position: fixed;
@@ -801,24 +835,45 @@
             justify-content: center;
             align-items: center;
             z-index: 1000;
-            padding: 1.2cm;
+            padding: 0.5cm 1.5cm;
         }
         .modal.active { display: flex; }
 
         .modal-content {
             position: relative;
             background: linear-gradient(to bottom, #ffffff, #fcfdff);
-            padding: 28px 28px 24px 28px;
+            padding: 24px 28px;
             border-radius: 20px;
             width: 100%;
-            max-width: 720px;
-            max-height: calc(100vh - 2.4cm);
-            /* გარე სქროლი გათიშულია, სქროლი გადატანილია შიდა კონტეინერში */
+            max-width: none;
+            max-height: calc(100vh - 1cm);
             overflow: hidden;
             box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.25), 0 0 0 1px rgba(226, 232, 240, 0.8);
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 16px;
+        }
+
+        /* ახალი ტერმინის დამატების პოპაპი: ზედა/ქვედა 0.5 სმ, მარჯვენა/მარცხენა 1.5 სმ */
+        #eventModal {
+            padding: 0.5cm 1.5cm;
+        }
+        #eventModal .modal-content {
+            width: 100%;
+            max-width: none;
+            height: calc(100vh - 1cm);
+            max-height: calc(100vh - 1cm);
+        }
+
+        /* ტერმინების დეტალების პოპაპი: მარჯვენა/მარცხენა 1.5 სმ, სიმაღლე ტერმინების მიხედვით, მაქს. 0.5 სმ ზედა/ქვედა კიდიდან */
+        #dayDetailsModal {
+            padding: 0.5cm 1.5cm;
+        }
+        #dayDetailsModal .modal-content {
+            width: 100%;
+            max-width: none;
+            height: auto;
+            max-height: calc(100vh - 1cm);
         }
 
         /* შიდა სქროლვადი ბოქსი მოდალურ ფანჯარაში */
@@ -827,6 +882,7 @@
             overflow-y: auto;
             padding: 4px 10px 6px 2px;
             margin-right: -4px;
+            min-height: 0;
         }
 
         .modal-header {
@@ -1284,12 +1340,11 @@
             .yearly-months-grid {
                 grid-template-columns: 1fr;
             }
-            .modal {
-                padding: 12px;
+            #eventModal, #dayDetailsModal, .modal {
+                padding: 0.5cm 0.5cm;
             }
             .modal-content {
                 padding: 18px;
-                max-height: 92vh;
                 gap: 14px;
             }
             .form-grid {
@@ -1321,8 +1376,8 @@
 </head>
 <body class="login-locked">
 
-    <!-- LOGIN SCREEN -->
-    <div id="loginScreen">
+    <!-- LOGIN SCREEN (Active by default so particles.js measures full viewport) -->
+    <div id="loginScreen" class="active">
         <div id="particles-js"></div>
         <div class="floating-shape-1"></div>
         <div class="floating-shape-2"></div>
@@ -1438,7 +1493,7 @@
         <div id="calendarViewport"></div>
     </div>
 
-    <!-- Event Add/Edit Modal (Scroll inside the box) -->
+    <!-- Event Add/Edit Modal (0.5cm top/bottom, 1.5cm left/right) -->
     <div class="modal" id="eventModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -1473,7 +1528,7 @@
 
                     <div class="form-group">
                         <label for="startTime">Beginnzeit</label>
-                        <input type="text" id="startTime" class="form-control" placeholder="HH:MM" maxlength="5" oninput="autoFormatStartTime(this)">
+                        <input type="text" id="startTime" class="form-control required-field" placeholder="HH:MM" maxlength="5" oninput="autoFormatStartTime(this)" onblur="validateField(this)">
                     </div>
 
                     <div class="form-group">
@@ -1524,7 +1579,7 @@
         </div>
     </div>
 
-    <!-- Day Details Modal (Scroll inside the box) -->
+    <!-- Day Details Modal (1.5cm left/right, auto height based on events, max 0.5cm top/bottom) -->
     <div class="modal" id="dayDetailsModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -1541,7 +1596,7 @@
 
     <!-- Edit Options Modal -->
     <div class="modal" id="editOptionsModal">
-        <div class="modal-content" style="max-width: 480px;">
+        <div class="modal-content" style="max-width: 480px; height: auto;">
             <div class="modal-header">
                 <h3>Modifikation</h3>
                 <button class="close-btn" onclick="closeEditOptionsModal()">
@@ -1560,7 +1615,7 @@
 
     <!-- Delete Options Modal -->
     <div class="modal" id="deleteOptionsModal">
-        <div class="modal-content" style="max-width: 480px;">
+        <div class="modal-content" style="max-width: 480px; height: auto;">
             <div class="modal-header">
                 <h3>Löschvorgang</h3>
                 <button class="close-btn" onclick="closeDeleteOptionsModal()">
@@ -1580,7 +1635,7 @@
 
     <!-- Mini Calendar for Custom Day Deletion -->
     <div class="modal" id="customDeleteCalendarModal">
-        <div class="modal-content" style="max-width: 480px;">
+        <div class="modal-content" style="max-width: 480px; height: auto;">
             <div class="modal-header">
                 <h3>Tage selektieren</h3>
                 <button class="close-btn" onclick="closeCustomDeleteCalendarModal()">
@@ -1646,64 +1701,67 @@
             "5": "var(--prio-5)"
         };
 
-        window.addEventListener('DOMContentLoaded', () => {
-            // დახვეწილი Particles.js კონფიგურაცია
-            if (window.particlesJS) {
-                particlesJS('particles-js', {
-                    particles: {
-                        number: { value: 75, density: { enable: true, value_area: 850 } },
-                        color: { value: ["#4f46e5", "#0284c7", "#0d9488", "#6366f1"] },
-                        shape: { type: "circle" },
-                        opacity: {
-                            value: 0.45,
-                            random: true,
-                            anim: { enable: true, speed: 0.8, opacity_min: 0.15, sync: false }
-                        },
-                        size: {
-                            value: 3.5,
-                            random: true,
-                            anim: { enable: true, speed: 2, size_min: 1, sync: false }
-                        },
-                        line_linked: {
-                            enable: true,
-                            distance: 145,
-                            color: "#6366f1",
-                            opacity: 0.22,
-                            width: 1.1
-                        },
-                        move: {
-                            enable: true,
-                            speed: 1.4,
-                            direction: "none",
-                            random: true,
-                            straight: false,
-                            out_mode: "out",
-                            bounce: false,
-                            attract: { enable: true, rotateX: 600, rotateY: 1200 }
-                        }
+        function initLoginParticles() {
+            if (!window.particlesJS) return;
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 85, density: { enable: true, value_area: 800 } },
+                    color: { value: "#4f46e5" },
+                    shape: { type: "circle" },
+                    opacity: {
+                        value: 0.48,
+                        random: false,
+                        anim: { enable: false }
                     },
-                    interactivity: {
-                        detect_on: "canvas",
-                        events: {
-                            onhover: { enable: true, mode: "grab" },
-                            onclick: { enable: true, mode: "push" },
-                            resize: true
-                        },
-                        modes: {
-                            grab: { distance: 160, line_linked: { opacity: 0.55 } },
-                            push: { particles_nb: 3 }
-                        }
+                    size: {
+                        value: 3.5,
+                        random: true,
+                        anim: { enable: false }
                     },
-                    retina_detect: true
-                });
-            }
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: "#4f46e5",
+                        opacity: 0.32,
+                        width: 1.2
+                    },
+                    move: {
+                        enable: true,
+                        speed: 2,
+                        direction: "none",
+                        random: false,
+                        straight: false,
+                        out_mode: "out",
+                        bounce: false
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: { enable: true, mode: "grab" },
+                        onclick: { enable: true, mode: "push" },
+                        resize: true
+                    },
+                    modes: {
+                        grab: { distance: 155, line_linked: { opacity: 0.85 } },
+                        push: { particles_nb: 4 }
+                    }
+                },
+                retina_detect: true
+            });
+        }
 
+        window.addEventListener('DOMContentLoaded', () => {
             const isAuth = sessionStorage.getItem('shogi_auth');
+            const loginScreen = document.getElementById('loginScreen');
+
             if (isAuth !== 'true') {
-                document.getElementById('loginScreen').classList.add('active');
+                loginScreen.classList.add('active');
                 document.body.classList.add('login-locked');
+                initLoginParticles();
                 hideLoader();
             } else {
+                loginScreen.classList.remove('active');
                 document.body.classList.remove('login-locked');
             }
 
@@ -1760,6 +1818,17 @@
             const month = String(d.getMonth() + 1).padStart(2, '0');
             const year = d.getFullYear();
             return `${day}.${month}.${year}`;
+        }
+
+        // დროის ფორმატირება: თუ Endzeit არ არის მითითებული, აბრუნებს "13:00 -"
+        function formatEventTimeDisplay(ev) {
+            if (ev.startTime && ev.startTime.trim() !== '') {
+                if (ev.endTime && ev.endTime.trim() !== '') {
+                    return `${ev.startTime} - ${ev.endTime}`;
+                }
+                return `${ev.startTime} -`;
+            }
+            return `09:00 -`;
         }
 
         function getMonday(d) {
@@ -1829,8 +1898,99 @@
                     list.push({ id, ...ev });
                 }
             });
-            list.sort((a, b) => (a.priority || "3").localeCompare(b.priority || "3"));
+            list.sort((a, b) => {
+                const tA = a.startTime || "09:00";
+                const tB = b.startTime || "09:00";
+                if (tA !== tB) return tA.localeCompare(tB);
+                return (a.priority || "3").localeCompare(b.priority || "3");
+            });
             return list;
+        }
+
+        // დროის ინტერვალების გადაკვეთის კლასტერიზაცია კვირის კალენდრისთვის
+        function computeEventLayoutWithOverlaps(dayEvents) {
+            const parsed = dayEvents.map(ev => {
+                let startMins = 9 * 60; // fallback 09:00
+                if (ev.startTime && ev.startTime.includes(':')) {
+                    const [sh, sm] = ev.startTime.split(':').map(Number);
+                    startMins = (isNaN(sh) ? 0 : sh) * 60 + (isNaN(sm) ? 0 : sm);
+                }
+
+                // თუ დასრულების დრო არ არის მითითებული, ვიზუალურად 2 საათიანი ინტერვალი (120 წთ)
+                let endMins = startMins + 120;
+                if (ev.endTime && ev.endTime.includes(':')) {
+                    const [eh, em] = ev.endTime.split(':').map(Number);
+                    endMins = (isNaN(eh) ? 0 : eh) * 60 + (isNaN(em) ? 0 : em);
+                    if (endMins <= startMins) endMins += 24 * 60;
+                }
+
+                const visualEndMins = Math.min(Math.max(endMins, startMins + 30), 24 * 60);
+                return {
+                    ...ev,
+                    startMins,
+                    visualEndMins
+                };
+            });
+
+            parsed.sort((a, b) => {
+                if (a.startMins !== b.startMins) return a.startMins - b.startMins;
+                return b.visualEndMins - a.visualEndMins;
+            });
+
+            // დაჯგუფება დროში გადამკვეთ კლასტერებად
+            const clusters = [];
+            let currentCluster = [];
+            let clusterMaxEnd = -1;
+
+            parsed.forEach(item => {
+                if (currentCluster.length === 0) {
+                    currentCluster.push(item);
+                    clusterMaxEnd = item.visualEndMins;
+                } else {
+                    if (item.startMins < clusterMaxEnd) {
+                        currentCluster.push(item);
+                        if (item.visualEndMins > clusterMaxEnd) {
+                            clusterMaxEnd = item.visualEndMins;
+                        }
+                    } else {
+                        clusters.push(currentCluster);
+                        currentCluster = [item];
+                        clusterMaxEnd = item.visualEndMins;
+                    }
+                }
+            });
+            if (currentCluster.length > 0) {
+                clusters.push(currentCluster);
+            }
+
+            // თითოეულ კლასტერში ზოლების (lanes) განაწილება
+            const result = [];
+            clusters.forEach(cluster => {
+                const lanes = []; // ინახავს თითოეული ზოლის ბოლო დასრულების დროს
+                cluster.forEach(item => {
+                    let placedLane = -1;
+                    for (let i = 0; i < lanes.length; i++) {
+                        if (lanes[i] <= item.startMins) {
+                            placedLane = i;
+                            lanes[i] = item.visualEndMins;
+                            break;
+                        }
+                    }
+                    if (placedLane === -1) {
+                        placedLane = lanes.length;
+                        lanes.push(item.visualEndMins);
+                    }
+                    item.laneIndex = placedLane;
+                });
+
+                const totalLanes = lanes.length;
+                cluster.forEach(item => {
+                    item.totalLanes = totalLanes;
+                    result.push(item);
+                });
+            });
+
+            return result;
         }
 
         // ==================== WEEKLY VIEW ====================
@@ -1852,28 +2012,29 @@
 
             let html = `<div class="weekly-scroll-wrapper"><div class="weekly-board">`;
 
-            html += `<div style="position: absolute; top: 0; bottom: 0; pointer-events: none; z-index: 25; left: calc(150px + (100% - 150px) * ${hourProgress});">
+            html += `<div style="position: absolute; top: 0; bottom: 0; pointer-events: none; z-index: 25; left: calc(90px + (100% - 90px) * ${hourProgress});">
                 <div class="current-time-slider-bar"></div>
             </div>`;
 
             html += `<div class="weekly-header-row">`;
-            html += `<div class="sticky-day-column">Wochentag</div>`;
+            html += `<div class="sticky-day-column">Tag</div>`;
             for (let h = 0; h < 24; h++) {
                 const timeStr = String(h).padStart(2, '0') + ':00';
                 html += `<div class="weekly-hour-cell">${timeStr}</div>`;
             }
             html += `</div>`;
 
+            html += `<div class="weekly-days-body">`;
+
             days.forEach((d, idx) => {
                 const dateKey = toLocalISODate(d);
                 const formattedDate = formatDateFull(d);
-                const dayEvents = getEventsForDate(dateKey);
-                const count = dayEvents.length;
-                const hasEvents = count > 0;
+                const rawDayEvents = getEventsForDate(dateKey);
+                const layoutEvents = computeEventLayoutWithOverlaps(rawDayEvents);
+                const hasEvents = layoutEvents.length > 0;
                 const isToday = dateKey === todayKey;
                 const isPast = dateKey < todayKey;
 
-                // თუ ტერმინი არ არის, დაჭერაზე popup არ იხსნება
                 const rowClickAttr = hasEvents ? `onclick="openDayDetails('${dateKey}')"` : '';
 
                 html += `<div class="weekly-day-row ${hasEvents ? 'has-events' : ''} ${isToday ? 'today-highlight' : ''} ${isPast ? 'past-date' : ''}" ${rowClickAttr}>`;
@@ -1889,87 +2050,72 @@
 
                 html += `<div class="weekly-events-overlay">`;
 
-                // უჯრის ფიქსირებული სიმაღლეა 54px.
-                // 1 ტერმინზე ჩვეულებრივი ზომაა, ხოლო 2+ ტერმინზე ზომა და შრიფტი მცირდება ისე, რომ არ გადაფარონ ერთმანეთი და სამივე დეტალი (სახელი, კატეგორია, დრო) გამოჩნდეს
-                const rowInnerHeight = 50;
-                const baseTop = 2;
-
-                dayEvents.forEach((ev, evIdx) => {
-                    let leftPerc = 0;
-                    let widthPerc = 100;
-
-                    if (ev.startTime && ev.startTime.includes(':')) {
-                        const [sh, sm] = ev.startTime.split(':').map(Number);
-                        const startMins = (isNaN(sh) ? 0 : sh) * 60 + (isNaN(sm) ? 0 : sm);
-
-                        let endMins = startMins + 120;
-                        if (ev.endTime && ev.endTime.includes(':')) {
-                            const [eh, em] = ev.endTime.split(':').map(Number);
-                            endMins = (isNaN(eh) ? 0 : eh) * 60 + (isNaN(em) ? 0 : em);
-                            if (endMins <= startMins) endMins += 24 * 60;
-                        }
-                        const visualEndMins = endMins > 24 * 60 ? 24 * 60 : endMins;
-                        const durationMins = Math.max(visualEndMins - startMins, 60);
-
-                        leftPerc = (startMins / (24 * 60)) * 100;
-                        widthPerc = Math.max((durationMins / (24 * 60)) * 100, 7.5);
-                        if (leftPerc + widthPerc > 100) {
-                            widthPerc = 100 - leftPerc;
-                        }
+                layoutEvents.forEach(ev => {
+                    const durationMins = Math.max(ev.visualEndMins - ev.startMins, 45);
+                    const leftPerc = (ev.startMins / (24 * 60)) * 100;
+                    let widthPerc = (durationMins / (24 * 60)) * 100;
+                    if (leftPerc + widthPerc > 100) {
+                        widthPerc = 100 - leftPerc;
                     }
 
                     const bgColor = priorityColors[ev.priority] || 'var(--primary)';
-                    const timeStr = ev.startTime ? `${ev.startTime}${ev.endTime ? '-' + ev.endTime : ''}` : 'Ganztägig';
+                    const timeStr = formatEventTimeDisplay(ev);
+                    const overlapCount = ev.totalLanes;
+                    const laneIdx = ev.laneIndex;
 
-                    if (count === 1) {
-                        html += `<div onclick="event.stopPropagation(); openDayDetails('${dateKey}')" style="left: ${leftPerc}%; width: ${widthPerc}%; top: 4px; height: 46px; padding: 4px 8px; background-color: ${bgColor}; display: flex; flex-direction: column; justify-content: space-between;" class="weekly-event-block" title="${ev.title} | ${ev.type} | ${timeStr}">
-                            <div style="display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; gap: 4px; overflow: hidden; line-height: 1.15;">
+                    // თუ ტერმინი დროში არ იკვეთება სხვა ტერმინთან (overlapCount === 1), იღებს სრულ ზომას
+                    if (overlapCount === 1) {
+                        html += `<div onclick="event.stopPropagation(); openDayDetails('${dateKey}')" style="left: ${leftPerc}%; width: ${widthPerc}%; top: 7%; height: 86%; padding: 6px 8px; background-color: ${bgColor}; display: flex; flex-direction: column; justify-content: space-between;" class="weekly-event-block" title="${ev.title} | ${ev.type} | ${timeStr}">
+                            <div style="display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 700; gap: 4px; overflow: hidden; line-height: 1.2;">
                                 <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${ev.title}</span>
-                                <span style="background: rgba(0,0,0,0.22); padding: 1px 5px; border-radius: 4px; font-size: 9px; flex-shrink: 0;">${ev.type}</span>
+                                <span style="background: rgba(0,0,0,0.22); padding: 1.5px 5px; border-radius: 4px; font-size: 9.5px; flex-shrink: 0;">${ev.type}</span>
                             </div>
-                            <div style="font-size: 9.5px; font-weight: 500; opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.1;">${timeStr}</div>
+                            <div style="font-size: 10px; font-weight: 500; opacity: 0.94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15;">${timeStr}</div>
                         </div>`;
                     } else {
-                        const gap = count <= 3 ? 2 : 1;
-                        const totalGaps = (count - 1) * gap;
-                        const itemHeight = Math.max((rowInnerHeight - totalGaps) / count, 6);
-                        const topPos = baseTop + evIdx * (itemHeight + gap);
+                        // თუ ტერმინები დროში იკვეთებიან, იყოფენ სიმაღლეს პროცენტულად და პროპორციულად უმცირდებათ შრიფტი
+                        const usableHeightPerc = 92;
+                        const topOffsetPerc = 4;
+                        const gapPerc = overlapCount <= 3 ? 2 : 1;
+                        const totalGapsPerc = (overlapCount - 1) * gapPerc;
+                        const bandHeightPerc = (usableHeightPerc - totalGapsPerc) / overlapCount;
+                        const topPerc = topOffsetPerc + laneIdx * (bandHeightPerc + gapPerc);
 
-                        let titleFont = 9.5;
-                        let metaFont = 8.5;
-                        let padY = 1;
-                        let padX = 5;
-                        let radius = 4;
+                        let titleFont = 10;
+                        let metaFont = 9;
+                        let padY = 2;
+                        let padX = 6;
+                        let radius = 5;
 
-                        if (count === 2) {
-                            titleFont = 9.5;
-                            metaFont = 8.5;
+                        if (overlapCount === 2) {
+                            titleFont = 10;
+                            metaFont = 9;
                             padX = 6;
                             radius = 5;
-                        } else if (count === 3) {
-                            titleFont = 8;
+                        } else if (overlapCount === 3) {
+                            titleFont = 8.8;
+                            metaFont = 8;
+                            padX = 5;
+                            padY = 1;
+                            radius = 4;
+                        } else if (overlapCount === 4) {
+                            titleFont = 7.8;
                             metaFont = 7.2;
                             padX = 4;
-                            padY = 0;
+                            padY = 0.5;
                             radius = 3.5;
-                        } else if (count === 4) {
-                            titleFont = 7;
-                            metaFont = 6.5;
+                        } else {
+                            titleFont = Math.max(6.5, Math.floor(32 / overlapCount));
+                            metaFont = Math.max(6, Math.floor(28 / overlapCount));
                             padX = 3;
                             padY = 0;
                             radius = 3;
-                        } else {
-                            titleFont = Math.max(5.5, Math.floor(26 / count));
-                            metaFont = Math.max(5, Math.floor(24 / count));
-                            padX = 2;
-                            padY = 0;
-                            radius = 2;
                         }
 
-                        html += `<div onclick="event.stopPropagation(); openDayDetails('${dateKey}')" style="left: ${leftPerc}%; width: ${widthPerc}%; top: ${topPos}px; height: ${itemHeight}px; padding: ${padY}px ${padX}px; border-radius: ${radius}px; background-color: ${bgColor}; display: flex; align-items: center; justify-content: space-between; gap: 4px;" class="weekly-event-block" title="${ev.title} | ${ev.type} | ${timeStr}">
-                            <div style="display: flex; align-items: center; gap: 4px; overflow: hidden; min-width: 0; flex: 1; line-height: 1;">
+                        html += `<div onclick="event.stopPropagation(); openDayDetails('${dateKey}')" style="left: ${leftPerc}%; width: ${widthPerc}%; top: ${topPerc}%; height: ${bandHeightPerc}%; padding: ${padY}px ${padX}px; border-radius: ${radius}px; background-color: ${bgColor}; display: flex; align-items: center; justify-content: space-between; gap: 4px;" class="weekly-event-block" title="${ev.title} | ${ev.type} | ${timeStr}">
+                            <div style="display: flex; align-items: center; gap: 4px; overflow: hidden; min-width: 0; flex: 1; line-height: 1.05;">
                                 <span style="font-size: ${titleFont}px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${ev.title}</span>
-                                <span style="font-size: ${metaFont}px; font-weight: 600; background: rgba(0,0,0,0.22); padding: 0.5px 3.5px; border-radius: 2.5px; white-space: nowrap; flex-shrink: 0;">${ev.type}</span>
+                                <span style="font-size: ${metaFont}px; font-weight: 600; background: rgba(0,0,0,0.22); padding: 0.5px 4px; border-radius: 3px; white-space: nowrap; flex-shrink: 0;">${ev.type}</span>
                             </div>
                             <span style="font-size: ${metaFont}px; font-weight: 500; opacity: 0.95; white-space: nowrap; flex-shrink: 0; line-height: 1;">${timeStr}</span>
                         </div>`;
@@ -1979,7 +2125,7 @@
                 html += `</div></div>`;
             });
 
-            html += `</div></div>`;
+            html += `</div></div></div>`;
             container.innerHTML = html;
         }
 
@@ -2014,7 +2160,6 @@
                 const isToday = dateKey === todayKey;
                 const isPast = dateKey < todayKey;
 
-                // თუ ტერმინი არ არის, დაჭერაზე არაფერი იხსნება
                 const cellClickAttr = hasEvents ? `onclick="openDayDetails('${dateKey}')"` : '';
                 const extraCount = dayEvents.length > 2 ? (dayEvents.length - 2) : 0;
 
@@ -2029,7 +2174,7 @@
                     html += `<div class="monthly-events-list">`;
                     visibleEvents.forEach(ev => {
                         const bgColor = priorityColors[ev.priority] || 'var(--primary)';
-                        const timeStr = ev.startTime ? `${ev.startTime}${ev.endTime ? ' - ' + ev.endTime : ''}` : 'Keine Zeit';
+                        const timeStr = formatEventTimeDisplay(ev);
                         html += `<div class="event-chip" style="background-color: ${bgColor};">
                             <div class="event-chip-row-top">
                                 <span class="event-chip-top">${ev.title}</span>
@@ -2084,12 +2229,11 @@
                     if (dayEvents.length > 0) {
                         const topEv = dayEvents[0];
                         const bgColor = priorityColors[topEv.priority] || 'var(--primary)';
-                        const tooltip = dayEvents.map(e => `${e.title} (${e.startTime || 'Ganztägig'})`).join(', ');
+                        const tooltip = dayEvents.map(e => `${e.title} (${formatEventTimeDisplay(e)})`).join(', ');
                         html += `<div onclick="openDayDetails('${dateKey}')" style="background-color: ${bgColor};" class="yearly-day-cell has-event ${isToday ? 'today-highlight' : ''} ${isPast ? 'past-date' : ''}" title="${tooltip}">
                             <span style="position: relative; z-index: 20;">${d}</span>
                         </div>`;
                     } else {
-                        // ცარიელ დღეზე onclick არ ემატება
                         html += `<div class="yearly-day-cell ${isToday ? 'today-highlight' : ''}">
                             <span style="position: relative; z-index: 20;">${d}</span>
                         </div>`;
@@ -2180,10 +2324,13 @@
             if (val.length >= 2) {
                 let hours = val.substring(0, 2);
                 if (parseInt(hours) > 23) hours = "23";
-                val = hours + ":" + val.substring(2, 4);
+                let mins = val.substring(2, 4);
+                if (mins.length === 2 && parseInt(mins) > 59) mins = "59";
+                val = hours + ":" + mins;
             }
             input.value = val;
             if (val.length === 5) {
+                input.classList.remove('error');
                 document.getElementById('endTime').focus();
             }
         }
@@ -2193,7 +2340,9 @@
             if (val.length >= 2) {
                 let hours = val.substring(0, 2);
                 if (parseInt(hours) > 23) hours = "23";
-                val = hours + ":" + val.substring(2, 4);
+                let mins = val.substring(2, 4);
+                if (mins.length === 2 && parseInt(mins) > 59) mins = "59";
+                val = hours + ":" + mins;
             }
             input.value = val;
         }
@@ -2401,9 +2550,16 @@
                 startDateInput.classList.add('error');
                 hasError = true;
             }
+            // დაწყების დრო სავალდებულოა (HH:MM)
+            if (!startTime || startTime.length < 5) {
+                startTimeInput.classList.add('error');
+                hasError = true;
+            } else {
+                startTimeInput.classList.remove('error');
+            }
 
             if (hasError) {
-                showToast("Bitte vervollständigen Sie sämtliche obligatorischen Felder!", "error");
+                showToast("Bitte vervollständigen Sie sämtliche obligatorischen Felder (inkl. Beginnzeit)!", "error");
                 return;
             }
 
@@ -2506,7 +2662,6 @@
         }
 
         function openDayDetails(dateKey) {
-            // თუ ამ დღეს ტერმინი არ არის, popup არ იხსნება
             const dayEvents = getEventsForDate(dateKey);
             if (dayEvents.length === 0) return;
 
@@ -2541,7 +2696,7 @@
                     foundAny = true;
 
                     const cardBgColor = priorityColors[ev.priority] || 'var(--primary)';
-                    const timeStr = ev.startTime ? `${ev.startTime}${ev.endTime ? ' - ' + ev.endTime : ''}` : 'Keine Zeitangabe hinterlegt';
+                    const timeStr = formatEventTimeDisplay(ev);
                     const formattedPeriod = `${formatDateToDDMMYY(ev.startDate)} - ${formatDateToDDMMYY(ev.endDate)}`;
 
                     const item = document.createElement('div');
@@ -2628,7 +2783,10 @@
             document.getElementById('eventPriority').value = ev.priority;
             document.getElementById('eventType').value = ev.type;
 
-            document.getElementById('startTime').value = ev.startTime || '';
+            const startTimeInput = document.getElementById('startTime');
+            startTimeInput.value = ev.startTime || '';
+            startTimeInput.classList.remove('error');
+
             document.getElementById('endTime').value = ev.endTime || '';
             document.getElementById('eventId').value = id;
 
@@ -2656,7 +2814,10 @@
                 document.getElementById('eventPriority').value = ev.priority;
                 document.getElementById('eventType').value = ev.type;
 
-                document.getElementById('startTime').value = ev.startTime || '';
+                const startTimeInput = document.getElementById('startTime');
+                startTimeInput.value = ev.startTime || '';
+                startTimeInput.classList.remove('error');
+
                 document.getElementById('endTime').value = ev.endTime || '';
                 document.getElementById('eventId').value = activeEditEventId;
 
@@ -2677,7 +2838,10 @@
                 document.getElementById('eventPriority').value = ev.priority;
                 document.getElementById('eventType').value = ev.type;
 
-                document.getElementById('startTime').value = ev.startTime || '';
+                const startTimeInput = document.getElementById('startTime');
+                startTimeInput.value = ev.startTime || '';
+                startTimeInput.classList.remove('error');
+
                 document.getElementById('endTime').value = ev.endTime || '';
                 document.getElementById('eventId').value = activeEditEventId;
 
@@ -2938,7 +3102,7 @@
             Object.keys(events).forEach(id => {
                 const ev = events[id];
                 if (isDateInRange(dateKeyQuery, ev.startDate, ev.endDate)) {
-                    const timeStr = ev.startTime ? ` (${ev.startTime})` : '';
+                    const timeStr = ` (${formatEventTimeDisplay(ev)})`;
                     dayEvents.push(`${ev.title}${timeStr}`);
                 }
             });
